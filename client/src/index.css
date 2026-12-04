@@ -21,3 +21,64 @@
     cursor: pointer;
   }
 }
+
+@keyframes heroAuroraOne {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, 8%, 0) scale(1.12);
+  }
+}
+
+@keyframes heroAuroraTwo {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(-7%, -6%, 0) scale(0.95);
+  }
+}
+
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes heroFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-hero-aurora-one {
+  animation: heroAuroraOne 14s ease-in-out infinite;
+}
+
+.animate-hero-aurora-two {
+  animation: heroAuroraTwo 18s ease-in-out infinite;
+}
+
+.animate-hero-ken-burns {
+  animation: heroKenBurns 8s ease-out forwards;
+}
+
+.animate-hero-float {
+  animation: heroFloat 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-aurora-one,
+  .animate-hero-aurora-two,
+  .animate-hero-ken-burns,
+  .animate-hero-float {
+    animation: none !important;
+  }
+}

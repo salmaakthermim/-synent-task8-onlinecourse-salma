@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
   Award,
@@ -13,6 +13,7 @@ import {
   Lock,
   Palette,
   PlayCircle,
+  Search,
   Server,
   ShieldCheck,
   Sparkles,
@@ -23,6 +24,75 @@ import {
 import { CourseCard } from '../../components/courses/CourseCard';
 import { useAuth } from '../../context/AuthContext';
 import { courseService } from '../../services/courseService';
+
+const HERO_SLIDES = [
+  {
+    id: 'mern',
+    track: 'Full-Stack MERN Mastery',
+    mentor: 'Salma Akther Mim',
+    role: 'Lead Full-Stack Instructor',
+    rating: '4.9',
+    learners: '412+ enrolled',
+    progress: 74,
+    image:
+      'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1800&q=80',
+    lessons: [
+      { title: '1. Express & MongoDB Atlas Setup', done: true },
+      { title: '2. JWT Auth & Email Verification', done: true },
+      { title: '3. Razorpay Signature Verification', done: false }
+    ]
+  },
+  {
+    id: 'uiux',
+    track: 'UI/UX Design Systems & Tailwind',
+    mentor: 'Nadia Rahman',
+    role: 'Staff Product Designer',
+    rating: '4.9',
+    learners: '530+ enrolled',
+    progress: 85,
+    image:
+      'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=1800&q=80',
+    lessons: [
+      { title: '1. Visual Hierarchy & Typography', done: true },
+      { title: '2. Component Tokens in Tailwind CSS', done: true },
+      { title: '3. Accessible SaaS Dashboard Grids', done: false }
+    ]
+  },
+  {
+    id: 'backend',
+    track: 'Node.js Microservices & Security',
+    mentor: 'Tariqul Hasan',
+    role: 'Principal Backend Architect',
+    rating: '4.8',
+    learners: '285+ enrolled',
+    progress: 62,
+    image:
+      'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1800&q=80',
+    lessons: [
+      { title: '1. SHA-256 One-Time Email Tokens', done: true },
+      { title: '2. Rate Limiting & Zod Validation', done: true },
+      { title: '3. MongoDB Analytics Pipelines', done: false }
+    ]
+  },
+  {
+    id: 'cloud',
+    track: 'Cloud Deployment, Docker & CI/CD',
+    mentor: 'Arif Chowdhury',
+    role: 'Cloud Infrastructure Engineer',
+    rating: '4.7',
+    learners: '198+ enrolled',
+    progress: 58,
+    image:
+      'https://images.unsplash.com/photo-1515378960530-7c0da6231fb1?auto=format&fit=crop&w=1800&q=80',
+    lessons: [
+      { title: '1. Multi-Stage Docker Containers', done: true },
+      { title: '2. GitHub Actions CI Pipelines', done: false },
+      { title: '3. Zero-Downtime Cloud Releases', done: false }
+    ]
+  }
+];
+
+const HERO_POPULAR_TAGS = ['MERN Stack', 'UI/UX Design', 'Node.js', 'Docker', 'Python'];
 
 const CATEGORY_META = [
   {
@@ -135,10 +205,26 @@ const FAQS = [
 
 export function HomePage() {
   const { isAuthenticated } = useAuth();
+  const navigate = useNavigate();
   const [featuredCourses, setFeaturedCourses] = useState([]);
   const [categoryCounts, setCategoryCounts] = useState({});
   const [loadingCourses, setLoadingCourses] = useState(true);
   const [openFaq, setOpenFaq] = useState(0);
+  const [heroSearch, setHeroSearch] = useState('');
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5500);
+    return () => clearInterval(interval);
+  }, []);
+
+  const handleHeroSearch = (e) => {
+    e.preventDefault();
+    const query = heroSearch.trim();
+    navigate(query ? `/courses?search=${encodeURIComponent(query)}` : '/courses');
+  };
 
   useEffect(() => {
     let active = true;
@@ -167,97 +253,169 @@ export function HomePage() {
     };
   }, []);
 
+  const currentSlide = HERO_SLIDES[activeSlide];
+
   return (
     <div className="bg-slate-50">
-      {/* SECTION 1: Hero Banner */}
-      <section className="relative overflow-hidden border-b border-slate-200 bg-white">
-        <div className="absolute inset-0 bg-[radial-gradient(#e0e7ff_1px,transparent_1px)] [background-size:24px_24px] opacity-40" />
+      {/* SECTION 1: Fiverr-Style Animated Hero Banner */}
+      <section className="relative overflow-hidden border-b border-slate-800 bg-slate-950 text-white">
+        {/* Crossfading Ken Burns Background Scenes */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          {HERO_SLIDES.map((slide, idx) => {
+            const isActive = idx === activeSlide;
+            return (
+              <div
+                key={slide.id}
+                className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+                  isActive ? 'opacity-35' : 'opacity-0'
+                }`}
+              >
+                <img
+                  key={isActive ? `${slide.id}-active` : slide.id}
+                  src={slide.image}
+                  alt=""
+                  className={`h-full w-full object-cover object-center ${
+                    isActive ? 'animate-hero-ken-burns' : ''
+                  }`}
+                />
+              </div>
+            );
+          })}
+
+          {/* Rich Indigo-Emerald Scrim & Drifting Aurora Glow Orbs */}
+          <div className="absolute inset-0 bg-gradient-to-br from-slate-950/95 via-indigo-950/85 to-slate-950/90" />
+          <div className="animate-hero-aurora-one absolute -left-24 -top-24 h-96 w-96 rounded-full bg-indigo-600/30 blur-3xl" />
+          <div className="animate-hero-aurora-two absolute -bottom-24 right-0 h-[28rem] w-[28rem] rounded-full bg-emerald-500/20 blur-3xl" />
+          <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:26px_26px] opacity-30" />
+        </div>
+
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-24">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1.5 text-xs font-semibold text-indigo-700">
-              <Sparkles className="h-3.5 w-3.5" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/15 px-3.5 py-1.5 text-xs font-semibold text-indigo-200 backdrop-blur-md">
+              <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
               Synent Technologies • Full-Stack Learning Platform
             </div>
-            <h1 className="mt-5 font-display text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl leading-[1.08]">
+            <h1 className="mt-5 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.08]">
               Master Modern Tech Skills &amp; Build{' '}
-              <span className="text-indigo-600">Production Apps</span>
+              <span className="bg-gradient-to-r from-indigo-400 via-sky-300 to-emerald-400 bg-clip-text text-transparent">
+                Production Apps
+              </span>
             </h1>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
               Enroll in structured, mentor-led engineering and design tracks. Watch protected HD
-              video lessons, complete hands-on modules, and monitor real-time completion progress
-              from one clean workspace.
+              video lessons, complete hands-on modules, and monitor real-time completion progress.
             </p>
+
+            {/* Fiverr-Inspired Hero Search Bar */}
+            <form
+              onSubmit={handleHeroSearch}
+              className="mt-7 flex max-w-xl items-center overflow-hidden rounded-2xl border border-white/15 bg-white p-1.5 shadow-2xl shadow-indigo-950/60"
+            >
+              <div className="flex flex-1 items-center gap-2.5 pl-3">
+                <Search className="h-4 w-4 shrink-0 text-slate-400" />
+                <input
+                  type="text"
+                  value={heroSearch}
+                  onChange={(e) => setHeroSearch(e.target.value)}
+                  placeholder="Search for React, Node.js, UI/UX, Docker..."
+                  className="w-full bg-transparent py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none"
+                />
+              </div>
+              <button
+                type="submit"
+                className="shrink-0 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-500 transition"
+              >
+                Search
+              </button>
+            </form>
+
+            {/* Popular Quick Topics */}
+            <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
+              <span className="font-semibold text-slate-400">Popular:</span>
+              {HERO_POPULAR_TAGS.map((tag) => (
+                <Link
+                  key={tag}
+                  to={`/courses?search=${encodeURIComponent(tag)}`}
+                  className="rounded-full border border-white/15 bg-white/5 px-3 py-1 font-medium text-slate-200 backdrop-blur-sm hover:border-emerald-400/50 hover:bg-white/10 transition"
+                >
+                  {tag}
+                </Link>
+              ))}
+            </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 to="/courses"
-                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-indigo-600/20 hover:bg-indigo-700 transition"
+                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/30 hover:bg-indigo-500 transition"
               >
                 Explore Courses
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to={isAuthenticated ? '/dashboard' : '/register'}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md hover:bg-white/20 transition"
               >
                 {isAuthenticated ? 'Go to Dashboard' : 'Start Learning Free'}
               </Link>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-6 text-xs font-medium text-slate-500">
+            <div className="mt-8 flex flex-wrap items-center gap-6 text-xs font-medium text-slate-300">
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
                 Verified Razorpay Test Checkout
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
                 Firebase + JWT Authentication
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
                 Lifetime Lesson Progress Sync
               </span>
             </div>
           </div>
 
           <div className="lg:col-span-5">
-            <div className="rounded-3xl border border-slate-200 bg-slate-950 p-6 text-white shadow-2xl">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+            <div className="animate-hero-float rounded-3xl border border-white/15 bg-slate-900/75 p-6 text-white shadow-2xl backdrop-blur-xl">
+              <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 shadow-md">
                     <PlayCircle className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-xs text-slate-400">Active Learning Track</p>
-                    <p className="text-sm font-semibold">Full-Stack MERN Mastery</p>
+                    <p className="text-[11px] uppercase tracking-wider text-indigo-300">
+                      Featured Live Track
+                    </p>
+                    <p className="text-sm font-bold text-white">{currentSlide.track}</p>
                   </div>
                 </div>
-                <span className="rounded-full bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-400">
-                  Enrolled
+                <span className="rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-300">
+                  {currentSlide.learners}
                 </span>
               </div>
 
-              <div className="mt-5 space-y-3">
+              <div className="mt-5 space-y-2.5">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-slate-400">Overall Course Progress</span>
-                  <span className="font-semibold text-emerald-400">68% Complete</span>
+                  <span className="text-slate-300">Course Completion Momentum</span>
+                  <span className="font-semibold text-emerald-400">
+                    {currentSlide.progress}% Complete
+                  </span>
                 </div>
                 <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
-                  <div className="h-full w-[68%] rounded-full bg-gradient-to-r from-indigo-500 to-emerald-400" />
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-400 transition-all duration-700"
+                    style={{ width: `${currentSlide.progress}%` }}
+                  />
                 </div>
               </div>
 
-              <div className="mt-6 space-y-2.5">
-                {[
-                  { title: '1. Express & MongoDB Atlas Setup', done: true },
-                  { title: '2. JWT Auth & Email Verification', done: true },
-                  { title: '3. Razorpay Signature Verification', done: false }
-                ].map((item) => (
+              <div className="mt-5 space-y-2.5">
+                {currentSlide.lessons.map((item) => (
                   <div
                     key={item.title}
-                    className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/80 px-3.5 py-2.5 text-xs"
+                    className="flex items-center justify-between rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs"
                   >
-                    <span className={item.done ? 'text-slate-200' : 'text-slate-400'}>
+                    <span className={item.done ? 'text-slate-100' : 'text-slate-400'}>
                       {item.title}
                     </span>
                     {item.done ? (
@@ -268,13 +426,44 @@ export function HomePage() {
                   </div>
                 ))}
               </div>
+
+              {/* Fiverr-style Featured Mentor Attribution & Slide Dots */}
+              <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
+                <div className="flex items-center gap-2.5">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-600 text-xs font-bold text-white">
+                    {currentSlide.mentor[0]}
+                  </div>
+                  <div className="text-xs">
+                    <p className="font-semibold text-white">{currentSlide.mentor}</p>
+                    <p className="text-[11px] text-slate-400">
+                      {currentSlide.role} • ★ {currentSlide.rating}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-1.5">
+                  {HERO_SLIDES.map((s, idx) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => setActiveSlide(idx)}
+                      aria-label={`Show ${s.track}`}
+                      className={`h-2 rounded-full transition-all ${
+                        idx === activeSlide
+                          ? 'w-6 bg-emerald-400'
+                          : 'w-2 bg-slate-600 hover:bg-slate-400'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* SECTION 2: Platform Impact & Metrics */}
-      <section className="border-b border-slate-200 bg-slate-900 py-10 text-white">
+      <section className="border-b border-slate-200 bg-white py-10">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
           {[
             { label: 'Active Learners', value: '2,650+', sub: 'Across engineering tracks' },
@@ -282,12 +471,15 @@ export function HomePage() {
             { label: 'Completion Rate', value: '92%', sub: 'Module-by-module clarity' },
             { label: 'Average Rating', value: '4.9 / 5.0', sub: 'Verified student reviews' }
           ].map((stat) => (
-            <div key={stat.label} className="rounded-2xl border border-slate-800 bg-slate-800/40 p-5">
-              <p className="font-display text-2xl font-extrabold text-white sm:text-3xl">
+            <div
+              key={stat.label}
+              className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 shadow-xs"
+            >
+              <p className="font-display text-2xl font-extrabold text-slate-900 sm:text-3xl">
                 {stat.value}
               </p>
-              <p className="mt-1 text-sm font-semibold text-indigo-300">{stat.label}</p>
-              <p className="mt-0.5 text-xs text-slate-400">{stat.sub}</p>
+              <p className="mt-1 text-sm font-semibold text-indigo-600">{stat.label}</p>
+              <p className="mt-0.5 text-xs text-slate-500">{stat.sub}</p>
             </div>
           ))}
         </div>
