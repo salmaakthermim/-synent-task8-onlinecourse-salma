@@ -267,14 +267,14 @@ export function HomePage() {
               <div
                 key={slide.id}
                 className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-                  isActive ? 'opacity-35' : 'opacity-0'
+                  isActive ? 'opacity-100' : 'opacity-0'
                 }`}
               >
                 <img
                   key={isActive ? `${slide.id}-active` : slide.id}
                   src={slide.image}
                   alt=""
-                  className={`h-full w-full object-cover object-center ${
+                  className={`h-full w-full object-cover object-center brightness-95 contrast-105 ${
                     isActive ? 'animate-hero-ken-burns' : ''
                   }`}
                 />
@@ -282,14 +282,14 @@ export function HomePage() {
             );
           })}
 
-          {/* Rich Indigo-Emerald Scrim & Drifting Aurora Glow Orbs */}
-          <div className="absolute inset-0 bg-gradient-to-br from-slate-950/95 via-indigo-950/85 to-slate-950/90" />
-          <div className="animate-hero-aurora-one absolute -left-24 -top-24 h-96 w-96 rounded-full bg-indigo-600/30 blur-3xl" />
-          <div className="animate-hero-aurora-two absolute -bottom-24 right-0 h-[28rem] w-[28rem] rounded-full bg-emerald-500/20 blur-3xl" />
-          <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:26px_26px] opacity-30" />
+          {/* Directional Scrim (dark behind text on left, clear vivid scene on right) */}
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/75 to-slate-950/20" />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/35" />
+          <div className="animate-hero-aurora-one absolute -left-24 -top-24 h-96 w-96 rounded-full bg-indigo-600/35 blur-3xl mix-blend-screen" />
+          <div className="animate-hero-aurora-two absolute -bottom-24 right-10 h-[28rem] w-[28rem] rounded-full bg-emerald-500/25 blur-3xl mix-blend-screen" />
         </div>
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-24">
+        <div className="relative mx-auto grid min-h-[540px] max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-20">
           <div className="lg:col-span-7">
             <div className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/15 px-3.5 py-1.5 text-xs font-semibold text-indigo-200 backdrop-blur-md">
               <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
@@ -375,8 +375,8 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <div className="animate-hero-float rounded-3xl border border-white/15 bg-slate-900/75 p-6 text-white shadow-2xl backdrop-blur-xl">
+          <div className="lg:col-span-5 lg:self-end">
+            <div className="animate-hero-float rounded-2xl border border-white/20 bg-slate-950/65 p-5 text-white shadow-2xl backdrop-blur-md">
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <div className="flex items-center gap-2.5">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 shadow-md">

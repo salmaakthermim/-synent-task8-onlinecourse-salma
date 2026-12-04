@@ -42,10 +42,10 @@
 
 @keyframes heroKenBurns {
   0% {
-    transform: scale(1) translate3d(0, 0, 0);
+    transform: scale(1) translate3d(0%, 0%, 0);
   }
   100% {
-    transform: scale(1.08) translate3d(-1.5%, -1%, 0);
+    transform: scale(1.12) translate3d(-2%, -1%, 0);
   }
 }
 
@@ -54,20 +54,20 @@
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-7px);
+    transform: translateY(-6px);
   }
 }
 
 .animate-hero-aurora-one {
-  animation: heroAuroraOne 14s ease-in-out infinite;
+  animation: heroAuroraOne 10s ease-in-out infinite;
 }
 
 .animate-hero-aurora-two {
-  animation: heroAuroraTwo 18s ease-in-out infinite;
+  animation: heroAuroraTwo 13s ease-in-out infinite;
 }
 
 .animate-hero-ken-burns {
-  animation: heroKenBurns 8s ease-out forwards;
+  animation: heroKenBurns 6s ease-out forwards;
 }
 
 .animate-hero-float {
