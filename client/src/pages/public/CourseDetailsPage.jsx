@@ -26,8 +26,11 @@ const loadRazorpayScript = () =>
     if (window.Razorpay) return resolve(true);
     const script = document.createElement('script');
     script.src = 'https://checkout.razorpay.com/v1/checkout.js';
-    script.onload = () => resolve(true);
-    script.onerror = () => resolve(false);
+    script.onload = () => resolve(Boolean(window.Razorpay));
+    script.onerror = () => {
+      script.remove();
+      resolve(false);
+    };
     document.body.appendChild(script);
   });
 
@@ -101,7 +104,9 @@ export function CourseDetailsPage() {
       if (orderRes.gatewayMode === 'razorpay') {
         const scriptLoaded = await loadRazorpayScript();
         if (!scriptLoaded) {
-          toast.error('Failed to load Razorpay Checkout SDK.');
+          toast.error(
+            'Unable to load Razorpay Checkout script. Please check internet connection or ad blocker.'
+          );
           return;
         }
 
@@ -114,6 +119,11 @@ export function CourseDetailsPage() {
           order_id: orderRes.order.id,
           prefill: orderRes.prefill,
           theme: { color: '#4f46e5' },
+          modal: {
+            ondismiss: () => {
+              toast('Payment cancelled.');
+            }
+          },
           handler: async (response) => {
             try {
               await handleVerifyPaymentPayload(response);
@@ -121,6 +131,9 @@ export function CourseDetailsPage() {
               toast.error(err.message);
             }
           }
+        });
+        rzp.on('payment.failed', (resp) => {
+          toast.error(resp?.error?.description || 'Razorpay payment failed.');
         });
         rzp.open();
       } else {

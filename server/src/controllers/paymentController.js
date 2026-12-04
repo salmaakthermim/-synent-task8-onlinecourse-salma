@@ -109,19 +109,24 @@ export const createEnrollmentOrder = asyncHandler(async (req, res) => {
       key_secret: env.razorpay.keySecret
     });
 
-    const rzpOrder = await razorpay.orders.create({
-      amount: amountInPaise,
-      currency,
-      receipt,
-      notes: {
-        courseId: course._id.toString(),
-        userId: req.user._id.toString()
-      }
-    });
+    try {
+      const rzpOrder = await razorpay.orders.create({
+        amount: amountInPaise,
+        currency,
+        receipt,
+        notes: {
+          courseId: course._id.toString(),
+          userId: req.user._id.toString()
+        }
+      });
 
-    orderId = rzpOrder.id;
-    gatewayMode = 'razorpay';
-    keyId = env.razorpay.keyId;
+      orderId = rzpOrder.id;
+      gatewayMode = 'razorpay';
+      keyId = env.razorpay.keyId;
+    } catch (rzpErr) {
+      const reason = rzpErr?.error?.description || rzpErr?.message || 'Razorpay order creation failed.';
+      throw new AppError(`Razorpay error: ${reason}`, rzpErr?.statusCode || 502);
+    }
   } else {
     orderId = `order_test_${crypto.randomBytes(8).toString('hex')}`;
   }
@@ -157,7 +162,7 @@ export const createEnrollmentOrder = asyncHandler(async (req, res) => {
     prefill: {
       name: req.user.name,
       email: req.user.email,
-      contact: req.user.phone || ''
+      ...(req.user.phone ? { contact: req.user.phone } : {})
     }
   });
 });

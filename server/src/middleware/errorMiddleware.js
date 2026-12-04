@@ -10,7 +10,7 @@ export const notFoundHandler = (req, res) => {
 
 export const errorHandler = (err, req, res, _next) => {
   let statusCode = err.statusCode || 500;
-  let message = err.message || 'Internal Server Error';
+  let message = err.message || err.error?.description || 'Internal Server Error';
   let details = err.details || null;
 
   if (err instanceof ZodError) {
