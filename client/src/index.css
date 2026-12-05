@@ -82,3 +82,50 @@
     animation: none !important;
   }
 }
+
+/* Scoped Dark Mode styling for DashboardShell workspace */
+.dashboard-dark {
+  background-color: #0b1120;
+  color: #f1f5f9;
+}
+
+.dashboard-dark .dash-surface,
+.dashboard-dark .bg-white {
+  background-color: #111a2e !important;
+  border-color: #1e293b !important;
+}
+
+.dashboard-dark .bg-slate-50,
+.dashboard-dark .bg-slate-50\/70,
+.dashboard-dark .bg-slate-50\/80 {
+  background-color: #0f172a !important;
+}
+
+.dashboard-dark .text-slate-900 {
+  color: #f8fafc !important;
+}
+
+.dashboard-dark .text-slate-800,
+.dashboard-dark .text-slate-700 {
+  color: #e2e8f0 !important;
+}
+
+.dashboard-dark .text-slate-600,
+.dashboard-dark .text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+.dashboard-dark .border-slate-200,
+.dashboard-dark .border-slate-100,
+.dashboard-dark .divide-slate-200 > :not(:last-child),
+.dashboard-dark .divide-slate-100 > :not(:last-child) {
+  border-color: #1e293b !important;
+}
+
+.dashboard-dark input,
+.dashboard-dark textarea,
+.dashboard-dark select {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}

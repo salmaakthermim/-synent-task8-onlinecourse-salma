@@ -61,13 +61,7 @@ export function ProfilePage() {
   };
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
-      <div>
-        <h1 className="font-display text-3xl font-extrabold text-slate-900">Account Profile</h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Manage your personal details, email verification status, and password.
-        </p>
-      </div>
+    <div className="max-w-4xl space-y-6">
 
       {/* Verification & Account Summary */}
       <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:flex-row sm:items-center">

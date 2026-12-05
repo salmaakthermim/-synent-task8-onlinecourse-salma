@@ -15,6 +15,7 @@ import { ForgotPasswordPage } from './pages/auth/ForgotPasswordPage';
 import { ResetPasswordPage } from './pages/auth/ResetPasswordPage';
 import { VerifyEmailPage } from './pages/auth/VerifyEmailPage';
 
+import { StudentLayout } from './pages/student/StudentLayout';
 import { StudentDashboardPage } from './pages/student/StudentDashboardPage';
 import { MyCoursesPage } from './pages/student/MyCoursesPage';
 import { CourseLearningPage } from './pages/student/CourseLearningPage';
@@ -117,37 +118,18 @@ export default function App() {
             }
           />
 
-          {/* Student Portal */}
+          {/* Student & Account Portal (Sidebar Shell) */}
           <Route
-            path="/dashboard"
             element={
               <ProtectedRoute>
-                <MainLayout>
-                  <StudentDashboardPage />
-                </MainLayout>
+                <StudentLayout />
               </ProtectedRoute>
             }
-          />
-          <Route
-            path="/my-courses"
-            element={
-              <ProtectedRoute>
-                <MainLayout>
-                  <MyCoursesPage />
-                </MainLayout>
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/profile"
-            element={
-              <ProtectedRoute>
-                <MainLayout>
-                  <ProfilePage />
-                </MainLayout>
-              </ProtectedRoute>
-            }
-          />
+          >
+            <Route path="/dashboard" element={<StudentDashboardPage />} />
+            <Route path="/my-courses" element={<MyCoursesPage />} />
+            <Route path="/profile" element={<ProfilePage />} />
+          </Route>
           <Route
             path="/learn/:courseId"
             element={
@@ -165,14 +147,12 @@ export default function App() {
             }
           />
 
-          {/* Admin Portal */}
+          {/* Admin Console (Sidebar Shell) */}
           <Route
             path="/admin"
             element={
               <ProtectedRoute allowedRoles={['admin']}>
-                <MainLayout>
-                  <AdminLayout />
-                </MainLayout>
+                <AdminLayout />
               </ProtectedRoute>
             }
           >
