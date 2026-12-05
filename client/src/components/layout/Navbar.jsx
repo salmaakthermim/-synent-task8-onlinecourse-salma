@@ -61,6 +61,12 @@ export function Navbar() {
           <NavLink to="/courses" className={navLinkClass}>
             Courses
           </NavLink>
+          <NavLink to="/about" className={navLinkClass}>
+            About
+          </NavLink>
+          <NavLink to="/contact" className={navLinkClass}>
+            Contact
+          </NavLink>
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
@@ -268,6 +274,20 @@ export function Navbar() {
             >
               <BookOpen className="h-4 w-4" />
               Course Catalogue
+            </NavLink>
+            <NavLink
+              to="/about"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            >
+              About
+            </NavLink>
+            <NavLink
+              to="/contact"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            >
+              Contact
             </NavLink>
             {isAuthenticated ? (
               <button

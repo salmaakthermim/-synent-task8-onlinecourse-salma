@@ -144,3 +144,19 @@ export const sendEnrollmentConfirmationEmail = async ({
 
   return sendEmail({ to, subject, html, text });
 };
+
+export const sendContactInquiryEmail = async ({ name, email, subject, message }) => {
+  const targetInbox = env.smtp.user || 'support@skillforge.edu';
+  const mailSubject = `[SkillForge Contact] ${subject}`;
+  const text = `New contact message from ${name} (${email}):\n\nSubject: ${subject}\n\n${message}`;
+  const html = wrapHtmlTemplate(
+    'New Contact Inquiry',
+    `<p><strong>From:</strong> ${name} (${email})</p>
+     <p><strong>Topic:</strong> ${subject}</p>
+     <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:16px; margin-top:14px; white-space:pre-line;">
+       ${message}
+     </div>`
+  );
+
+  return sendEmail({ to: targetInbox, subject: mailSubject, html, text });
+};

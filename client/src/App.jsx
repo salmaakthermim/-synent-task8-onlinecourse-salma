@@ -8,6 +8,8 @@ import { ProtectedRoute } from './routes/ProtectedRoute';
 import { HomePage } from './pages/public/HomePage';
 import { CoursesPage } from './pages/public/CoursesPage';
 import { CourseDetailsPage } from './pages/public/CourseDetailsPage';
+import { AboutPage } from './pages/public/AboutPage';
+import { ContactPage } from './pages/public/ContactPage';
 
 import { LoginPage } from './pages/auth/LoginPage';
 import { RegisterPage } from './pages/auth/RegisterPage';
@@ -72,6 +74,22 @@ export default function App() {
             element={
               <MainLayout>
                 <CourseDetailsPage />
+              </MainLayout>
+            }
+          />
+          <Route
+            path="/about"
+            element={
+              <MainLayout>
+                <AboutPage />
+              </MainLayout>
+            }
+          />
+          <Route
+            path="/contact"
+            element={
+              <MainLayout>
+                <ContactPage />
               </MainLayout>
             }
           />

@@ -74,11 +74,32 @@
   animation: heroFloat 6s ease-in-out infinite;
 }
 
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.65s ease-out both;
+}
+
+.animate-fade-up-delay {
+  animation: fadeSlideUp 0.75s 0.15s ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-aurora-one,
   .animate-hero-aurora-two,
   .animate-hero-ken-burns,
-  .animate-hero-float {
+  .animate-hero-float,
+  .animate-fade-up,
+  .animate-fade-up-delay {
     animation: none !important;
   }
 }

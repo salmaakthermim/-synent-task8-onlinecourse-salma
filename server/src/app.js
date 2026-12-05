@@ -8,6 +8,7 @@ import { env } from './config/env.js';
 import { errorHandler, notFoundHandler } from './middleware/errorMiddleware.js';
 import adminRoutes from './routes/adminRoutes.js';
 import authRoutes from './routes/authRoutes.js';
+import contactRoutes from './routes/contactRoutes.js';
 import courseRoutes from './routes/courseRoutes.js';
 import learningRoutes from './routes/learningRoutes.js';
 
@@ -52,6 +53,7 @@ export const createApp = () => {
   });
 
   app.use('/api/auth', authLimiter, authRoutes);
+  app.use('/api/contact', authLimiter, contactRoutes);
   app.use('/api/courses', courseRoutes);
   app.use('/api', learningRoutes);
   app.use('/api/admin', adminRoutes);

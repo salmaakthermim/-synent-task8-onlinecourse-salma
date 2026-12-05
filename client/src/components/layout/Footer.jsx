@@ -38,18 +38,18 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/about" className="hover:text-white transition">
+                  About SkillForge
+                </Link>
+              </li>
+              <li>
+                <Link to="/contact" className="hover:text-white transition">
+                  Contact Us
+                </Link>
+              </li>
+              <li>
                 <Link to="/register" className="hover:text-white transition">
                   Create Account
-                </Link>
-              </li>
-              <li>
-                <Link to="/login" className="hover:text-white transition">
-                  Student Login
-                </Link>
-              </li>
-              <li>
-                <Link to="/dashboard" className="hover:text-white transition">
-                  Student Dashboard
                 </Link>
               </li>
             </ul>
