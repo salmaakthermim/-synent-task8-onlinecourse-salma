@@ -9,7 +9,6 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
-  ShieldCheck,
   User,
   Users,
   X
@@ -62,38 +61,11 @@ export function Navbar() {
           <NavLink to="/courses" className={navLinkClass}>
             Courses
           </NavLink>
-          {isAuthenticated && (
-            <>
-              <NavLink to={dashboardPath} className={navLinkClass}>
-                Dashboard
-              </NavLink>
-              {!isAdmin && (
-                <NavLink to="/my-courses" className={navLinkClass}>
-                  My Courses
-                </NavLink>
-              )}
-              {isAdmin && (
-                <NavLink to="/admin/courses" className={navLinkClass}>
-                  Manage Courses
-                </NavLink>
-              )}
-            </>
-          )}
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
           {isAuthenticated ? (
             <div className="flex items-center gap-2.5">
-              {isAdmin && (
-                <Link
-                  to="/admin"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-amber-50 px-2.5 py-1.5 text-xs font-semibold text-amber-800 border border-amber-200 hover:bg-amber-100 transition"
-                >
-                  <ShieldCheck className="h-3.5 w-3.5" />
-                  Admin
-                </Link>
-              )}
-
               {/* Profile Icon & Hover/Click Role-Aware Dropdown */}
               <div
                 className="relative"
@@ -298,51 +270,14 @@ export function Navbar() {
               Course Catalogue
             </NavLink>
             {isAuthenticated ? (
-              <>
-                <NavLink
-                  to={dashboardPath}
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-indigo-700 bg-indigo-50/60"
-                >
-                  <LayoutDashboard className="h-4 w-4" />
-                  {dashboardLabel}
-                </NavLink>
-                {!isAdmin && (
-                  <NavLink
-                    to="/my-courses"
-                    onClick={() => setMobileOpen(false)}
-                    className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
-                  >
-                    My Courses
-                  </NavLink>
-                )}
-                <NavLink
-                  to="/profile"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
-                >
-                  <User className="h-4 w-4" />
-                  Profile
-                </NavLink>
-                {isAdmin && (
-                  <NavLink
-                    to="/admin/courses"
-                    onClick={() => setMobileOpen(false)}
-                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
-                  >
-                    <ShieldCheck className="h-4 w-4" />
-                    Manage Courses
-                  </NavLink>
-                )}
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  className="mt-2 flex items-center gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-semibold text-rose-600"
-                >
-                  <LogOut className="h-4 w-4" />
-                  Logout
-                </button>
-              </>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="mt-2 flex items-center gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-semibold text-rose-600"
+              >
+                <LogOut className="h-4 w-4" />
+                Logout
+              </button>
             ) : (
               <div className="mt-2 grid grid-cols-2 gap-2">
                 <Link
