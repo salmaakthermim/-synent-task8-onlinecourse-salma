@@ -54,12 +54,21 @@ export function Navbar() {
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex">
+        <nav className="hidden items-center gap-5 lg:flex xl:gap-7">
           <NavLink to="/" end className={navLinkClass}>
             Home
           </NavLink>
           <NavLink to="/courses" className={navLinkClass}>
             Courses
+          </NavLink>
+          <NavLink to="/paths" className={navLinkClass}>
+            Paths
+          </NavLink>
+          <NavLink to="/mentors" className={navLinkClass}>
+            Mentors
+          </NavLink>
+          <NavLink to="/resources" className={navLinkClass}>
+            Resources
           </NavLink>
           <NavLink to="/about" className={navLinkClass}>
             About
@@ -69,7 +78,7 @@ export function Navbar() {
           </NavLink>
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           {isAuthenticated ? (
             <div className="flex items-center gap-2.5">
               {/* Profile Icon & Hover/Click Role-Aware Dropdown */}
@@ -233,7 +242,7 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center rounded-xl border border-slate-200 p-2 text-slate-600 md:hidden"
+          className="inline-flex items-center justify-center rounded-xl border border-slate-200 p-2 text-slate-600 lg:hidden"
           aria-label="Toggle navigation menu"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -241,7 +250,7 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 py-4 md:hidden">
+        <div className="border-t border-slate-200 bg-white px-4 py-4 lg:hidden">
           <div className="flex flex-col gap-2">
             {isAuthenticated && (
               <Link
@@ -274,6 +283,27 @@ export function Navbar() {
             >
               <BookOpen className="h-4 w-4" />
               Course Catalogue
+            </NavLink>
+            <NavLink
+              to="/paths"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            >
+              Learning Paths
+            </NavLink>
+            <NavLink
+              to="/mentors"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            >
+              Mentors
+            </NavLink>
+            <NavLink
+              to="/resources"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            >
+              Resources &amp; FAQ
             </NavLink>
             <NavLink
               to="/about"

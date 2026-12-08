@@ -10,6 +10,9 @@ import { CoursesPage } from './pages/public/CoursesPage';
 import { CourseDetailsPage } from './pages/public/CourseDetailsPage';
 import { AboutPage } from './pages/public/AboutPage';
 import { ContactPage } from './pages/public/ContactPage';
+import { LearningPathsPage } from './pages/public/LearningPathsPage';
+import { MentorsPage } from './pages/public/MentorsPage';
+import { ResourcesPage } from './pages/public/ResourcesPage';
 
 import { LoginPage } from './pages/auth/LoginPage';
 import { RegisterPage } from './pages/auth/RegisterPage';
@@ -90,6 +93,30 @@ export default function App() {
             element={
               <MainLayout>
                 <ContactPage />
+              </MainLayout>
+            }
+          />
+          <Route
+            path="/paths"
+            element={
+              <MainLayout>
+                <LearningPathsPage />
+              </MainLayout>
+            }
+          />
+          <Route
+            path="/mentors"
+            element={
+              <MainLayout>
+                <MentorsPage />
+              </MainLayout>
+            }
+          />
+          <Route
+            path="/resources"
+            element={
+              <MainLayout>
+                <ResourcesPage />
               </MainLayout>
             }
           />
