@@ -1,21 +1,39 @@
 import mongoose from 'mongoose';
 import { env } from './env.js';
 
+const cached = globalThis.__skillforgeMongoose || { conn: null, promise: null };
+globalThis.__skillforgeMongoose = cached;
+
 /**
- * Connect to MongoDB using Mongoose and return the active connection instance.
+ * Connect to MongoDB using Mongoose and cache the connection across serverless invocations.
  */
 export const connectDatabase = async () => {
   if (!env.mongodbUri) {
     throw new Error('MONGODB_URI is missing in environment configuration.');
   }
 
-  mongoose.set('strictQuery', true);
-  const conn = await mongoose.connect(env.mongodbUri, {
-    serverSelectionTimeoutMS: 15000
-  });
+  if (cached.conn && mongoose.connection.readyState === 1) {
+    return cached.conn;
+  }
 
-  console.log(`MongoDB connected: ${conn.connection.host}/${conn.connection.name}`);
-  return conn;
+  if (!cached.promise) {
+    mongoose.set('strictQuery', true);
+    cached.promise = mongoose
+      .connect(env.mongodbUri, {
+        serverSelectionTimeoutMS: 15000
+      })
+      .then((conn) => {
+        console.log(`MongoDB connected: ${conn.connection.host}/${conn.connection.name}`);
+        return conn;
+      })
+      .catch((err) => {
+        cached.promise = null;
+        throw err;
+      });
+  }
+
+  cached.conn = await cached.promise;
+  return cached.conn;
 };
 
 export const getDatabaseStatus = () => {

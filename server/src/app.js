@@ -14,11 +14,28 @@ import learningRoutes from './routes/learningRoutes.js';
 
 export const createApp = () => {
   const app = express();
+  app.set('trust proxy', 1);
+
+  const allowedOrigins = new Set([
+    ...env.clientUrl
+      .split(',')
+      .map((u) => u.trim().replace(/\/$/, ''))
+      .filter(Boolean),
+    'http://localhost:5173',
+    'http://127.0.0.1:5173'
+  ]);
 
   app.use(helmet());
   app.use(
     cors({
-      origin: [env.clientUrl, 'http://localhost:5173', 'http://127.0.0.1:5173'],
+      origin: (origin, callback) => {
+        if (!origin) return callback(null, true);
+        const normalized = origin.replace(/\/$/, '');
+        if (allowedOrigins.has(normalized) || normalized.endsWith('.vercel.app')) {
+          return callback(null, true);
+        }
+        return callback(new Error(`Origin ${origin} not allowed by CORS`));
+      },
       credentials: true
     })
   );
@@ -38,6 +55,14 @@ export const createApp = () => {
       success: false,
       message: 'Too many authentication attempts. Please try again later.'
     }
+  });
+
+  app.get('/', (_req, res) => {
+    res.json({
+      success: true,
+      service: 'SkillForge Online Course Platform API',
+      health: '/api/health'
+    });
   });
 
   app.get('/api/health', (_req, res) => {
