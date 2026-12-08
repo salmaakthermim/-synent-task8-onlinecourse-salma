@@ -97,8 +97,8 @@ export function AboutPage() {
           <div className="animate-hero-aurora-two absolute -bottom-24 right-12 h-96 w-96 rounded-full bg-emerald-500/25 blur-3xl mix-blend-screen" />
         </div>
 
-        <div className="relative mx-auto grid min-h-[460px] max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-22">
-          <div className="animate-fade-up lg:col-span-7">
+        <div className="relative mx-auto grid min-h-[400px] max-w-7xl items-center gap-8 px-4 py-12 sm:min-h-[460px] sm:gap-10 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-22">
+          <div className="animate-fade-up min-w-0 lg:col-span-7">
             <span className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/15 px-3.5 py-1.5 text-xs font-semibold text-indigo-200 backdrop-blur-md">
               <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
               About SkillForge Platform
@@ -178,8 +178,8 @@ export function AboutPage() {
                 className="h-80 w-full object-cover transition duration-500 hover:scale-105 sm:h-96"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
-              <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between rounded-2xl border border-white/15 bg-slate-950/75 px-4 py-3 text-white backdrop-blur-md">
-                <div className="flex items-center gap-2.5">
+              <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/15 bg-slate-950/75 px-4 py-3 text-white backdrop-blur-md sm:bottom-5 sm:left-5 sm:right-5">
+                <div className="flex min-w-0 items-center gap-2.5">
                   <Compass className="h-5 w-5 text-emerald-400" />
                   <div>
                     <p className="text-xs font-bold">Synent Technologies Internship</p>

@@ -120,7 +120,43 @@ export function AdminDashboardPage() {
             </Link>
           </div>
 
-          <div className="overflow-x-auto">
+          <div className="divide-y divide-slate-100 sm:hidden">
+            {recentEnrollments.length === 0 ? (
+              <div className="px-4 py-10 text-center text-sm text-slate-500">
+                No recent enrollments
+              </div>
+            ) : (
+              recentEnrollments.map((enr) => (
+                <div key={enr._id} className="space-y-2 p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-[11px] font-bold text-indigo-700">
+                        {getInitials(enr.userId?.name || 'U')}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="truncate text-xs font-bold text-slate-900">
+                          {enr.userId?.name || 'User'}
+                        </p>
+                        <p className="truncate text-[11px] text-slate-500">{enr.userId?.email}</p>
+                      </div>
+                    </div>
+                    <span className="shrink-0 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+                      {formatCurrency(Math.round((enr.paymentId?.amount || 0) / 100))}
+                    </span>
+                  </div>
+                  <p className="text-xs font-medium text-slate-800">
+                    {enr.courseId?.title || 'Deleted course'}
+                  </p>
+                  <div className="flex items-center justify-between text-[11px] text-slate-500">
+                    <span>Progress: {enr.progressPercent}%</span>
+                    <span>{formatDate(enr.enrolledAt || enr.createdAt)}</span>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+
+          <div className="hidden overflow-x-auto sm:block">
             <table className="w-full text-left text-sm">
               <thead className="border-b border-slate-100 text-xs font-semibold text-slate-500">
                 <tr>

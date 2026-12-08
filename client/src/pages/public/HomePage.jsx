@@ -289,19 +289,19 @@ export function HomePage() {
           <div className="animate-hero-aurora-two absolute -bottom-24 right-10 h-[28rem] w-[28rem] rounded-full bg-emerald-500/25 blur-3xl mix-blend-screen" />
         </div>
 
-        <div className="relative mx-auto grid min-h-[540px] max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-20">
-          <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/15 px-3.5 py-1.5 text-xs font-semibold text-indigo-200 backdrop-blur-md">
-              <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
-              Synent Technologies • Full-Stack Learning Platform
+        <div className="relative mx-auto grid min-h-[500px] max-w-7xl items-center gap-8 px-4 py-12 sm:px-6 lg:min-h-[540px] lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-20">
+          <div className="min-w-0 lg:col-span-7">
+            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/15 px-3 py-1.5 text-[11px] font-semibold text-indigo-200 backdrop-blur-md sm:px-3.5 sm:text-xs">
+              <Sparkles className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+              <span className="truncate">Synent Technologies • Full-Stack Learning Platform</span>
             </div>
-            <h1 className="mt-5 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.08]">
+            <h1 className="mt-5 font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.1]">
               Master Modern Tech Skills &amp; Build{' '}
               <span className="bg-gradient-to-r from-indigo-400 via-sky-300 to-emerald-400 bg-clip-text text-transparent">
                 Production Apps
               </span>
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:mt-5 sm:text-lg">
               Enroll in structured, mentor-led engineering and design tracks. Watch protected HD
               video lessons, complete hands-on modules, and monitor real-time completion progress.
             </p>
@@ -309,21 +309,21 @@ export function HomePage() {
             {/* Fiverr-Inspired Hero Search Bar */}
             <form
               onSubmit={handleHeroSearch}
-              className="mt-7 flex max-w-xl items-center overflow-hidden rounded-2xl border border-white/15 bg-white p-1.5 shadow-2xl shadow-indigo-950/60"
+              className="mt-6 flex max-w-xl items-center overflow-hidden rounded-2xl border border-white/15 bg-white p-1.5 shadow-2xl shadow-indigo-950/60 sm:mt-7"
             >
-              <div className="flex flex-1 items-center gap-2.5 pl-3">
+              <div className="flex min-w-0 flex-1 items-center gap-2 pl-2.5 sm:gap-2.5 sm:pl-3">
                 <Search className="h-4 w-4 shrink-0 text-slate-400" />
                 <input
                   type="text"
                   value={heroSearch}
                   onChange={(e) => setHeroSearch(e.target.value)}
-                  placeholder="Search for React, Node.js, UI/UX, Docker..."
-                  className="w-full bg-transparent py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none"
+                  placeholder="Search React, Node.js, UI/UX..."
+                  className="min-w-0 w-full bg-transparent py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none"
                 />
               </div>
               <button
                 type="submit"
-                className="shrink-0 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-500 transition"
+                className="shrink-0 rounded-xl bg-emerald-600 px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-500 transition sm:px-5 sm:text-sm"
               >
                 Search
               </button>
@@ -375,21 +375,21 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 lg:self-end">
-            <div className="animate-hero-float rounded-2xl border border-white/20 bg-slate-950/65 p-5 text-white shadow-2xl backdrop-blur-md">
-              <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 shadow-md">
+          <div className="min-w-0 lg:col-span-5 lg:self-end">
+            <div className="animate-hero-float rounded-2xl border border-white/20 bg-slate-950/65 p-4 text-white shadow-2xl backdrop-blur-md sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 shadow-md">
                     <PlayCircle className="h-5 w-5" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-[11px] uppercase tracking-wider text-indigo-300">
                       Featured Live Track
                     </p>
-                    <p className="text-sm font-bold text-white">{currentSlide.track}</p>
+                    <p className="truncate text-sm font-bold text-white">{currentSlide.track}</p>
                   </div>
                 </div>
-                <span className="rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-300">
+                <span className="shrink-0 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-300">
                   {currentSlide.learners}
                 </span>
               </div>
@@ -428,8 +428,8 @@ export function HomePage() {
               </div>
 
               {/* Fiverr-style Featured Mentor Attribution & Slide Dots */}
-              <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
-                <div className="flex items-center gap-2.5">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+                <div className="flex min-w-0 items-center gap-2.5">
                   <div className="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-600 text-xs font-bold text-white">
                     {currentSlide.mentor[0]}
                   </div>
@@ -463,8 +463,8 @@ export function HomePage() {
       </section>
 
       {/* SECTION 2: Platform Impact & Metrics */}
-      <section className="border-b border-slate-200 bg-white py-10">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
+      <section className="border-b border-slate-200 bg-white py-8 sm:py-10">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-3.5 px-4 sm:gap-6 sm:px-6 lg:grid-cols-4 lg:px-8">
           {[
             { label: 'Active Learners', value: '2,650+', sub: 'Across engineering tracks' },
             { label: 'Structured Courses', value: '6 Core Tracks', sub: 'Updated for 2026' },
@@ -473,9 +473,9 @@ export function HomePage() {
           ].map((stat) => (
             <div
               key={stat.label}
-              className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 shadow-xs"
+              className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 shadow-xs sm:p-5"
             >
-              <p className="font-display text-2xl font-extrabold text-slate-900 sm:text-3xl">
+              <p className="font-display text-xl font-extrabold text-slate-900 sm:text-3xl">
                 {stat.value}
               </p>
               <p className="mt-1 text-sm font-semibold text-indigo-600">{stat.label}</p>
@@ -677,10 +677,10 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="rounded-3xl border border-slate-200 bg-gradient-to-br from-indigo-50 via-white to-emerald-50 p-7 shadow-sm">
-              <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                <div className="flex items-center justify-between">
+          <div className="min-w-0 lg:col-span-6">
+            <div className="rounded-3xl border border-slate-200 bg-gradient-to-br from-indigo-50 via-white to-emerald-50 p-4 shadow-sm sm:p-7">
+              <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">
                     Security &amp; Payment Architecture
                   </span>
@@ -697,10 +697,10 @@ export function HomePage() {
                   ].map(([title, desc]) => (
                     <div
                       key={title}
-                      className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50 px-4 py-3"
+                      className="flex flex-col gap-1 rounded-xl border border-slate-100 bg-slate-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
                     >
                       <span className="font-semibold text-slate-900">{title}</span>
-                      <span className="text-slate-500 text-right">{desc}</span>
+                      <span className="text-slate-500 sm:text-right">{desc}</span>
                     </div>
                   ))}
                 </div>
@@ -792,29 +792,29 @@ export function HomePage() {
           </div>
 
           <div className="lg:col-span-6 flex items-center">
-            <div className="w-full rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 p-8 text-white shadow-xl sm:p-10">
+            <div className="w-full rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 p-6 text-white shadow-xl sm:p-10">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-indigo-100">
                 <Sparkles className="h-3.5 w-3.5" />
                 Ready to Start?
               </span>
-              <h3 className="mt-4 font-display text-3xl font-extrabold leading-tight">
+              <h3 className="mt-4 font-display text-2xl font-extrabold leading-tight sm:text-3xl">
                 Launch Your Next Tech Milestone Today
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-indigo-100">
                 Create your free learner account, explore our full-stack and UI/UX curriculum, and
                 start tracking your progress lesson by lesson.
               </p>
-              <div className="mt-7 flex flex-wrap gap-3">
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link
                   to={isAuthenticated ? '/courses' : '/register'}
-                  className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-indigo-700 hover:bg-indigo-50 transition"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-indigo-700 hover:bg-indigo-50 transition"
                 >
                   {isAuthenticated ? 'Browse All Courses' : 'Create Free Account'}
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   to="/courses"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/20 transition"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/20 transition"
                 >
                   Explore Syllabus
                 </Link>

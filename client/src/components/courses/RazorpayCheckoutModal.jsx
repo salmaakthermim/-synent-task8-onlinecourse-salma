@@ -38,14 +38,14 @@ export function RazorpayCheckoutModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl border border-slate-200">
-        <div className="flex items-center justify-between bg-indigo-700 px-6 py-4 text-white">
-          <div>
+      <div className="max-h-[92vh] w-full max-w-md overflow-y-auto rounded-2xl bg-white shadow-2xl border border-slate-200">
+        <div className="flex items-center justify-between gap-3 bg-indigo-700 px-5 py-4 text-white sm:px-6">
+          <div className="min-w-0">
             <span className="inline-flex items-center gap-1 rounded bg-indigo-500/40 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider">
               Razorpay Test Mode
             </span>
             <h3 className="mt-1 font-display text-lg font-bold">SkillForge Checkout</h3>
-            <p className="text-xs text-indigo-100 truncate max-w-[260px]">
+            <p className="truncate text-xs text-indigo-100">
               {orderInfo.course?.title}
             </p>
           </div>

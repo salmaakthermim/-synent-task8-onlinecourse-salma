@@ -71,7 +71,7 @@ export function MyCoursesPage() {
                   )}
                 </div>
 
-                <div className="flex-1">
+                <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
                     <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 font-semibold text-indigo-700">
                       {enr.courseId?.category}
@@ -97,8 +97,8 @@ export function MyCoursesPage() {
                       Enrolled {formatDate(enr.enrolledAt || enr.createdAt)}
                     </span>
                     {enr.paymentId && (
-                      <span className="inline-flex items-center gap-1 font-mono">
-                        <Receipt className="h-3.5 w-3.5" />
+                      <span className="inline-flex items-center gap-1 break-all font-mono">
+                        <Receipt className="h-3.5 w-3.5 shrink-0" />
                         {enr.paymentId.razorpayOrderId} (
                         {formatCurrency(Math.round((enr.paymentId.amount || 0) / 100))})
                       </span>

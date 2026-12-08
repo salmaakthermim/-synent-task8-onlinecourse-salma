@@ -123,7 +123,7 @@ export function DashboardShell({
   );
 
   return (
-    <div className="flex min-h-screen bg-slate-50">
+    <div className="flex min-h-screen w-full overflow-x-clip bg-slate-50">
       {/* Desktop Sticky Sidebar */}
       <aside className="hidden w-64 shrink-0 border-r border-slate-800 bg-slate-950 lg:block">
         <div className="sticky top-0 h-screen overflow-y-auto">{sidebarContent()}</div>
@@ -136,7 +136,7 @@ export function DashboardShell({
             className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"
             onClick={() => setSidebarOpen(false)}
           />
-          <aside className="relative z-10 w-64 max-w-[80vw] shadow-2xl">
+          <aside className="relative z-10 h-full w-64 max-w-[82vw] overflow-y-auto shadow-2xl">
             {sidebarContent(() => setSidebarOpen(false))}
           </aside>
         </div>
@@ -148,28 +148,28 @@ export function DashboardShell({
           darkMode ? 'dashboard-dark' : 'bg-[#F8FAFC] text-slate-900'
         }`}
       >
-        <header className="px-4 pt-6 pb-4 sm:px-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div className="flex items-center gap-3">
+        <header className="px-4 pt-5 pb-4 sm:px-8 sm:pt-6">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+            <div className="flex min-w-0 items-center gap-3">
               <button
                 type="button"
                 onClick={() => setSidebarOpen(true)}
-                className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white p-2 text-slate-700 shadow-xs lg:hidden"
+                className="inline-flex shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white p-2 text-slate-700 shadow-xs lg:hidden"
                 aria-label="Open navigation sidebar"
               >
                 <Menu className="h-5 w-5" />
               </button>
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-widest text-indigo-600">
+              <div className="min-w-0">
+                <p className="text-[11px] font-bold uppercase tracking-widest text-indigo-600 truncate">
                   {eyebrow}
                 </p>
-                <h1 className="mt-0.5 font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                <h1 className="mt-0.5 truncate font-display text-xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
                   {pageTitle}
                 </h1>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => setDarkMode((prev) => !prev)}

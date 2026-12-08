@@ -172,25 +172,25 @@ export function ManageCurriculumPage() {
             <Layers className="h-4 w-4 text-indigo-600" />
             Add New Module
           </h2>
-          <div className="mt-3 grid gap-3 sm:grid-cols-12">
+          <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-12">
             <input
               type="text"
               required
               value={newModTitle}
               onChange={(e) => setNewModTitle(e.target.value)}
               placeholder="Module title (e.g. Module 3: Deployment)"
-              className="sm:col-span-5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+              className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none lg:col-span-5"
             />
             <input
               type="text"
               value={newModDesc}
               onChange={(e) => setNewModDesc(e.target.value)}
               placeholder="Short module description (optional)"
-              className="sm:col-span-5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+              className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none lg:col-span-5"
             />
             <button
               type="submit"
-              className="sm:col-span-2 inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 sm:col-span-2 lg:col-span-2 lg:py-2"
             >
               <Plus className="h-4 w-4" />
               Add Module
@@ -214,8 +214,8 @@ export function ManageCurriculumPage() {
               key={mod._id}
               className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
             >
-              <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-6 py-4">
-                <div>
+              <div className="flex flex-col gap-3 border-b border-slate-200 bg-slate-50 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+                <div className="min-w-0">
                   <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">
                     Module {idx + 1}
                   </span>
@@ -227,7 +227,7 @@ export function ManageCurriculumPage() {
                 <button
                   type="button"
                   onClick={() => handleDeleteModule(mod._id)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-white px-3 py-1.5 text-xs font-semibold text-rose-600 hover:bg-rose-50"
+                  className="inline-flex shrink-0 items-center justify-center gap-1 self-start rounded-lg border border-rose-200 bg-white px-3 py-1.5 text-xs font-semibold text-rose-600 hover:bg-rose-50 sm:self-auto"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                   Delete Module
@@ -238,23 +238,23 @@ export function ManageCurriculumPage() {
                 {mod.lessons?.map((lesson, lIdx) => (
                   <div
                     key={lesson._id}
-                    className="flex items-center justify-between gap-4 px-6 py-3.5 text-sm"
+                    className="flex flex-col gap-2 px-4 py-3.5 text-sm sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6"
                   >
-                    <div className="flex items-center gap-3">
-                      <PlayCircle className="h-4 w-4 text-indigo-500 shrink-0" />
-                      <div>
+                    <div className="flex min-w-0 items-start gap-3 sm:items-center">
+                      <PlayCircle className="mt-0.5 h-4 w-4 text-indigo-500 shrink-0 sm:mt-0" />
+                      <div className="min-w-0 flex-1">
                         <p className="font-semibold text-slate-800">
                           {lIdx + 1}. {lesson.title}{' '}
                           {lesson.isFreePreview && (
-                            <span className="ml-2 rounded bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+                            <span className="ml-2 inline-block rounded bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
                               Free Preview
                             </span>
                           )}
                         </p>
-                        <p className="text-xs text-slate-400 truncate max-w-md">{lesson.videoUrl}</p>
+                        <p className="truncate text-xs text-slate-400">{lesson.videoUrl}</p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-3 shrink-0">
+                    <div className="flex items-center justify-end gap-3 pl-7 shrink-0 sm:pl-0">
                       <span className="font-mono text-xs text-slate-500">
                         {lesson.durationLabel}
                       </span>
@@ -274,19 +274,19 @@ export function ManageCurriculumPage() {
               {/* Add Lesson Form */}
               <form
                 onSubmit={(e) => handleAddLesson(e, mod._id)}
-                className="border-t border-slate-200 bg-slate-50/70 px-6 py-4"
+                className="border-t border-slate-200 bg-slate-50/70 px-4 py-4 sm:px-6"
               >
                 <p className="text-xs font-semibold text-slate-600 mb-2.5">
                   Add Lesson to {mod.title}
                 </p>
-                <div className="grid gap-2.5 sm:grid-cols-12">
+                <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-12">
                   <input
                     type="text"
                     required
                     value={draft.title}
                     onChange={(e) => updateLessonDraft(mod._id, 'title', e.target.value)}
                     placeholder="Lesson title"
-                    className="sm:col-span-3 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs focus:border-indigo-500 focus:outline-none"
+                    className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs focus:border-indigo-500 focus:outline-none lg:col-span-3"
                   />
                   <input
                     type="url"
@@ -294,16 +294,16 @@ export function ManageCurriculumPage() {
                     value={draft.videoUrl}
                     onChange={(e) => updateLessonDraft(mod._id, 'videoUrl', e.target.value)}
                     placeholder="Video URL (MP4 or YouTube)"
-                    className="sm:col-span-4 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs focus:border-indigo-500 focus:outline-none"
+                    className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs focus:border-indigo-500 focus:outline-none lg:col-span-4"
                   />
                   <input
                     type="text"
                     value={draft.durationLabel}
                     onChange={(e) => updateLessonDraft(mod._id, 'durationLabel', e.target.value)}
                     placeholder="08:00"
-                    className="sm:col-span-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs focus:border-indigo-500 focus:outline-none"
+                    className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs focus:border-indigo-500 focus:outline-none lg:col-span-2"
                   />
-                  <label className="sm:col-span-1 flex items-center justify-center gap-1 text-xs text-slate-700">
+                  <label className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700 lg:col-span-1 lg:justify-center lg:border-0 lg:bg-transparent lg:px-0">
                     <input
                       type="checkbox"
                       checked={Boolean(draft.isFreePreview)}
@@ -315,7 +315,7 @@ export function ManageCurriculumPage() {
                   </label>
                   <button
                     type="submit"
-                    className="sm:col-span-2 inline-flex items-center justify-center gap-1 rounded-xl bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-indigo-600"
+                    className="inline-flex items-center justify-center gap-1 rounded-xl bg-slate-900 px-3 py-2.5 text-xs font-semibold text-white hover:bg-indigo-600 sm:col-span-2 lg:col-span-2 lg:py-2"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     Add Lesson

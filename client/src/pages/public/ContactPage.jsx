@@ -64,8 +64,8 @@ export function ContactPage() {
           <div className="animate-hero-aurora-two absolute -bottom-24 right-10 h-96 w-96 rounded-full bg-emerald-500/25 blur-3xl mix-blend-screen" />
         </div>
 
-        <div className="relative mx-auto flex min-h-[380px] max-w-7xl flex-col justify-center px-4 py-16 sm:px-6 lg:px-8">
-          <div className="animate-fade-up max-w-2xl">
+        <div className="relative mx-auto flex min-h-[320px] max-w-7xl flex-col justify-center px-4 py-12 sm:min-h-[380px] sm:px-6 sm:py-16 lg:px-8">
+          <div className="animate-fade-up min-w-0 max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/15 px-3.5 py-1.5 text-xs font-semibold text-indigo-200 backdrop-blur-md">
               <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
               Get in Touch • Learner Support
@@ -128,11 +128,11 @@ export function ContactPage() {
                     >
                       <Icon className="h-5 w-5" />
                     </div>
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                         {item.title}
                       </p>
-                      <p className="mt-0.5 font-display text-sm font-bold text-slate-900">
+                      <p className="mt-0.5 break-all font-display text-sm font-bold text-slate-900 sm:break-words">
                         {item.detail}
                       </p>
                       <p className="mt-0.5 text-xs text-slate-500">{item.sub}</p>

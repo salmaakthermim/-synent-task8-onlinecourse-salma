@@ -157,7 +157,7 @@ export function StudentDashboardPage() {
       {/* Continue Learning Spotlight */}
       {spotlightEnrollment && (
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <div className="flex items-center justify-between border-b border-slate-100 px-6 py-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-4 py-3.5 sm:px-6">
             <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">
               Continue Where You Left Off
             </span>
@@ -165,7 +165,7 @@ export function StudentDashboardPage() {
               Enrolled {formatDate(spotlightEnrollment.enrolledAt || spotlightEnrollment.createdAt)}
             </span>
           </div>
-          <div className="flex flex-col gap-6 p-6 sm:flex-row sm:items-center">
+          <div className="flex flex-col gap-5 p-4 sm:flex-row sm:items-center sm:gap-6 sm:p-6">
             <div className="h-36 w-full shrink-0 overflow-hidden rounded-xl bg-slate-100 sm:w-56">
               {spotlightEnrollment.courseId?.thumbnail ? (
                 <img
@@ -179,8 +179,8 @@ export function StudentDashboardPage() {
                 </div>
               )}
             </div>
-            <div className="flex-1">
-              <div className="flex items-center gap-2 text-xs">
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-2 text-xs">
                 <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 font-semibold text-indigo-700">
                   {spotlightEnrollment.courseId?.category}
                 </span>
@@ -189,7 +189,7 @@ export function StudentDashboardPage() {
                   {spotlightEnrollment.courseId?.duration}
                 </span>
               </div>
-              <h2 className="mt-2 font-display text-xl font-bold text-slate-900">
+              <h2 className="mt-2 font-display text-lg font-bold text-slate-900 sm:text-xl">
                 {spotlightEnrollment.courseId?.title}
               </h2>
 
@@ -211,7 +211,7 @@ export function StudentDashboardPage() {
 
               <Link
                 to={`/learn/${spotlightEnrollment.courseId?._id}`}
-                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 transition"
+                className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 transition sm:w-auto"
               >
                 <PlayCircle className="h-4 w-4" />
                 Open Video Player

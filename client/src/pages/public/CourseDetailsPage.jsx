@@ -186,14 +186,16 @@ export function CourseDetailsPage() {
               )}
             </div>
 
-            <h1 className="mt-4 font-display text-3xl font-extrabold sm:text-4xl leading-tight">
+            <h1 className="mt-4 font-display text-2xl font-extrabold sm:text-4xl leading-tight">
               {course.title}
             </h1>
             {course.subtitle && (
-              <p className="mt-3 text-lg text-slate-300 leading-relaxed">{course.subtitle}</p>
+              <p className="mt-3 text-base text-slate-300 leading-relaxed sm:text-lg">
+                {course.subtitle}
+              </p>
             )}
 
-            <div className="mt-6 flex flex-wrap items-center gap-6 text-sm text-slate-300">
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs text-slate-300 sm:text-sm">
               <span className="inline-flex items-center gap-1.5 text-amber-400 font-semibold">
                 <Star className="h-4 w-4 fill-amber-400" />
                 {(course.rating || 4.8).toFixed(1)} rating
@@ -225,7 +227,7 @@ export function CourseDetailsPage() {
 
           {/* Sticky Enrollment Card */}
           <div className="lg:col-span-4">
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-xl">
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-xl lg:sticky lg:top-24">
               {course.thumbnail && (
                 <div className="aspect-[16/9] overflow-hidden bg-slate-100">
                   <img
@@ -354,9 +356,9 @@ export function CourseDetailsPage() {
                       onClick={() =>
                         setOpenModules((prev) => ({ ...prev, [mod._id]: !prev[mod._id] }))
                       }
-                      className="flex w-full items-center justify-between px-5 py-4 text-left"
+                      className="flex w-full items-center justify-between gap-3 px-4 py-4 text-left sm:px-5"
                     >
-                      <div>
+                      <div className="min-w-0">
                         <span className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
                           Module {idx + 1}
                         </span>
@@ -365,8 +367,8 @@ export function CourseDetailsPage() {
                           <p className="mt-0.5 text-xs text-slate-500">{mod.description}</p>
                         )}
                       </div>
-                      <div className="flex items-center gap-3">
-                        <span className="text-xs text-slate-500">
+                      <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+                        <span className="text-xs text-slate-500 whitespace-nowrap">
                           {mod.lessons?.length || 0} lessons
                         </span>
                         <ChevronDown
@@ -384,22 +386,22 @@ export function CourseDetailsPage() {
                           return (
                             <div
                               key={lesson._id}
-                              className="flex items-center justify-between gap-4 px-5 py-3.5 text-sm"
+                              className="flex flex-col gap-2 px-4 py-3.5 text-sm sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-5"
                             >
-                              <div className="flex items-center gap-3">
+                              <div className="flex min-w-0 items-start gap-3 sm:items-center">
                                 {canPreview ? (
-                                  <PlayCircle className="h-4 w-4 shrink-0 text-indigo-600" />
+                                  <PlayCircle className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600 sm:mt-0" />
                                 ) : (
-                                  <Lock className="h-4 w-4 shrink-0 text-slate-400" />
+                                  <Lock className="mt-0.5 h-4 w-4 shrink-0 text-slate-400 sm:mt-0" />
                                 )}
-                                <div>
+                                <div className="min-w-0">
                                   <p className="font-medium text-slate-800">{lesson.title}</p>
                                   {lesson.description && (
                                     <p className="text-xs text-slate-500">{lesson.description}</p>
                                   )}
                                 </div>
                               </div>
-                              <div className="flex items-center gap-3 shrink-0">
+                              <div className="flex items-center gap-3 pl-7 shrink-0 sm:pl-0">
                                 {lesson.isFreePreview && !isEnrolled && lesson.videoUrl && (
                                   <button
                                     type="button"
